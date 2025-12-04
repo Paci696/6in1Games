@@ -1,0 +1,3 @@
+document.querySelectorAll('#rps .btn[data-move]').forEach(b => b.addEventListener('click', e => {
+    const you = e.currentTarget.dataset.move; const choices = ['rock', 'paper', 'scissors']; const comp = choices[Math.floor(Math.random() * 3)]; let res = 'Draw'; if (you === comp) res = 'Draw'; else if ((you === 'rock' && comp === 'scissors') || (you === 'paper' && comp === 'rock') || (you === 'scissors' && comp === 'paper')) res = 'You win!'; else res = 'You lose.'; document.getElementById('rps-msg').textContent = `You: ${you} — Computer: ${comp} → ${res}`;
+}));

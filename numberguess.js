@@ -1,0 +1,4 @@
+let secret; function guessNew() { secret = Math.floor(Math.random() * 100) + 1; document.getElementById('guess-msg').textContent = 'I picked a number between 1 and 100. Good luck!'; }
+document.getElementById('guess-new').addEventListener('click', guessNew);
+document.getElementById('guess-btn').addEventListener('click', () => { const val = Number(document.getElementById('guess-input').value); if (!val) return; if (val === secret) document.getElementById('guess-msg').textContent = 'Correct! You win!'; else if (val < secret) document.getElementById('guess-msg').textContent = 'Too low.'; else document.getElementById('guess-msg').textContent = 'Too high.'; });
+guessNew();

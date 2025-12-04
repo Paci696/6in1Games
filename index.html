@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Mini Arcade — 6 HTML Games</title>
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <h1>Mini Arcade — 6 Games</h1>
+            <div style="margin-left:auto;color:var(--muted);font-size:13px">Click a card to open a game</div>
+        </header>
+        <main id="menu">
+            <div class="grid">
+                <div class="card" data-game="minesweeper">
+                    <div class="icon">💣</div>
+                    <div class="title">Minesweeper Lite</div>
+                    <div class="subtitle">Click to reveal — try not to hit a mine</div>
+                </div>
+
+                <div class="card" data-game="hangman">
+                    <div class="icon">🪓</div>
+                    <div class="title">Hangman</div>
+                    <div class="subtitle">Guess the word letter by letter</div>
+                </div>
+
+                <div class="card" data-game="countdown">
+                    <div class="icon">⏳</div>
+                    <div class="title">Countdown Escape</div>
+                    <div class="subtitle">Beat the timer to escape</div>
+                </div>
+
+                <div class="card" data-game="slot">
+                    <div class="icon">🎰</div>
+                    <div class="title">Slot Machine</div>
+                    <div class="subtitle">Spin and try your luck</div>
+                </div>
+
+                <div class="card" data-game="rps">
+                    <div class="icon">✊✌️✋</div>
+                    <div class="title">Rock–Paper–Scissors</div>
+                    <div class="subtitle">Play vs computer</div>
+                </div>
+
+                <div class="card" data-game="guess">
+                    <div class="icon">🔢</div>
+                    <div class="title">Number Guessing</div>
+                    <div class="subtitle">Guess a number between 1–100</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game containers (single page style) -->
+        <section id="minesweeper" class="hidden">
+            <div class="game-shell">
+                <div class="topbar">
+                    <div><button class="back" data-back>← Back</button> <strong>Minesweeper Lite</strong></div>
+                    <div class="row"><button class="btn" id="ms-reset">New 6×6 Game</button></div>
+                </div>
+                <div id="ms-board" class="board" style="grid-template-columns:repeat(6,36px)"></div>
+                <footer>Left click to reveal. If you hit a mine — game over.</footer>
+            </div>
+        </section>
+
+        <section id="hangman" class="hidden">
+            <div class="game-shell">
+                <div class="topbar">
+                    <div><button class="back" data-back>← Back</button> <strong>Hangman</strong></div>
+                    <div class="row"><button class="btn" id="hg-new">New Word</button></div>
+                </div>
+                <div id="hg-word" style="font-size:22px;letter-spacing:6px;margin:12px 0"></div>
+                <div id="hg-letters" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+                <div id="hg-msg" style="margin-top:10px;color:var(--muted)"></div>
+                <footer>Guess the letters. 6 wrong tries allowed.</footer>
+            </div>
+        </section>
+
+        <section id="countdown" class="hidden">
+            <div class="game-shell">
+                <div class="topbar">
+                    <div><button class="back" data-back>← Back</button> <strong>Countdown Escape</strong></div>
+                    <div><button class="primary" id="cd-start">Start 30s</button></div>
+                </div>
+                <div style="font-size:48px;text-align:center;margin:24px 0" id="cd-timer">30</div>
+                <div style="text-align:center"><button class="btn" id="cd-escape">Attempt Escape</button></div>
+                <div id="cd-msg" style="margin-top:12px;color:var(--muted)"></div>
+            </div>
+        </section>
+
+        <section id="slot" class="hidden">
+            <div class="game-shell">
+                <div class="topbar">
+                    <div><button class="back" data-back>← Back</button> <strong>Slot Machine</strong></div>
+                    <div><button class="btn" id="slot-spin">Spin</button></div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+                    <div class="reel" id="r1">?</div>
+                    <div class="reel" id="r2">?</div>
+                    <div class="reel" id="r3">?</div>
+                </div>
+                <div id="slot-msg" style="margin-top:12px;color:var(--muted);text-align:center"></div>
+            </div>
+        </section>
+
+        <section id="rps" class="hidden">
+            <div class="game-shell">
+                <div class="topbar">
+                    <div><button class="back" data-back>← Back</button> <strong>Rock Paper Scissors</strong></div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:center;margin:16px 0">
+                    <button class="btn" data-move="rock">Rock</button>
+                    <button class="btn" data-move="paper">Paper</button>
+                    <button class="btn" data-move="scissors">Scissors</button>
+                </div>
+                <div id="rps-msg" style="text-align:center;margin-top:10px;color:var(--muted)"></div>
+            </div>
+        </section>
+
+        <section id="guess" class="hidden">
+            <div class="game-shell">
+                <div class="topbar">
+                    <div><button class="back" data-back>← Back</button> <strong>Number Guessing</strong></div>
+                    <div><button class="btn" id="guess-new">New</button></div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center"><input id="guess-input" type="number" min="1"
+                        max="100" placeholder="1–100"> <button class="primary" id="guess-btn">Guess</button></div>
+                <div id="guess-msg" style="margin-top:12px;color:var(--muted)"></div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+    <script src="minesweeper.js"></script>
+    <script src="hangman.js"></script>
+    <script src="countdown.js"></script>
+    <script src="slotmachine.js"></script>
+    <script src="rps.js"></script>
+    <script src="numberguess.js"></script>
+</body>
+
+</html>
